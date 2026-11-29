@@ -1,0 +1,13 @@
+{
+  "name": "Calendario de Adviento de Ciberseguridad",
+  "short_name": "Ciber Adviento",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121010",
+  "theme_color": "#121010",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
