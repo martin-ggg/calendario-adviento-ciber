@@ -332,13 +332,15 @@ code, kbd, pre { font-family: var(--font-mono); }
 .cover__title {
   display: block; margin: 0;
   font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-weight: 400;
-  text-transform: uppercase; line-height: 0.86; letter-spacing: 0;
+  /* En Anton las tildes de mayúsculas (Ñ, Í, Á…) suben ~0,25em sobre la altura
+     de las mayúsculas: con menos de ~1.12 la tilde se mete en la línea de arriba. */
+  text-transform: uppercase; line-height: 1.14; letter-spacing: 0;
 }
-.cover__title--solid { color: var(--text); clip-path: inset(-10% 42% -10% -10%); }
+.cover__title--solid { color: var(--text); clip-path: inset(-0.5em 42% -0.5em -10%); }
 .cover__title--outline {
   position: absolute; inset: 0; pointer-events: none;
   color: var(--surface); /* mismo color que el fondo de la mitad izquierda */
-  clip-path: inset(-10% -10% -10% 58%);
+  clip-path: inset(-0.5em -10% -0.5em 58%);
 }
 
 .cover__sub {

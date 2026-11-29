@@ -110,13 +110,13 @@ function Warmup({ onFail, onAllRight }: { onFail: () => void; onAllRight: (clean
       </div>
       {pick !== null && (
         <>
+          {/* Un solo string: Feedback solo interpreta **negrita** si recibe texto plano. */}
           <Feedback kind={pick === best ? 'ok' : 'bad'}>
-            {pick === best
-              ? 'Bien visto.'
-              : 'Pues no.'}{' '}
-            {a[1 - best].smart
-              ? `**${pair[1 - best]}** parece compleja, pero un atacante prueba antes palabras, sustituciones tipo l33t (a→@, o→0) y años: la trocea en pocos patrones.`
-              : `**${pair[1 - best]}** usa más tipos de caracteres, pero es más corta: cada carácter extra multiplica el trabajo.`}
+            {`${pick === best ? 'Bien visto.' : 'Pues no.'} ${
+              a[1 - best].smart
+                ? `**${pair[1 - best]}** parece compleja, pero un atacante prueba antes palabras, sustituciones tipo l33t (a→@, o→0) y años: la trocea en pocos patrones.`
+                : `**${pair[1 - best]}** usa más tipos de caracteres, pero es más corta: cada carácter extra multiplica el trabajo.`
+            }`}
           </Feedback>
           <button
             type="button"
