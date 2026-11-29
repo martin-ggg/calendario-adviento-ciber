@@ -413,3 +413,9 @@ select.input { padding-right: 8px; }
 .xss-opts { display: grid; gap: 6px; }
 .xss-opts .opt { text-align: left; font-size: 14px; }
 .opt.is-picked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+
+/* Compositor de mensajes (asistente del reto final) */
+.composer { display: grid; gap: 8px; }
+.composer .field { margin: 0; }
+.composer__preview { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.composer__preview p { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
