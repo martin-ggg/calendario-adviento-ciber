@@ -63,16 +63,18 @@ export function SettingsPage() {
           </div>
         </section>
 
-        <section className="group" aria-labelledby="s-dev">
-          <h2 id="s-dev" className="group__label">Desarrollo</h2>
-          <div className="list">
-            <label className="row">
-              <p>Desbloquear todas las puertas<small>Abre todas sin tener que completar la anterior. Desactívalo para ver el orden real: solo la 1 abierta al principio.</small></p>
-              <input type="checkbox" className="switch" checked={unlockAll} onChange={(e) => set({ unlockAll: e.target.checked })} />
-            </label>
-          </div>
-          <p className="group__note">Herramientas temporales mientras se construye la app.</p>
-        </section>
+        {import.meta.env.DEV && (
+          <section className="group" aria-labelledby="s-dev">
+            <h2 id="s-dev" className="group__label">Desarrollo</h2>
+            <div className="list">
+              <label className="row">
+                <p>Desbloquear todas las puertas<small>Abre todas sin tener que completar la anterior. Desactívalo para ver el orden real: solo la 1 abierta al principio.</small></p>
+                <input type="checkbox" className="switch" checked={unlockAll} onChange={(e) => set({ unlockAll: e.target.checked })} />
+              </label>
+            </div>
+            <p className="group__note">Solo visible en desarrollo (npm run dev).</p>
+          </section>
+        )}
       </main>
       <Toast message={toast} onDone={clear} />
     </>

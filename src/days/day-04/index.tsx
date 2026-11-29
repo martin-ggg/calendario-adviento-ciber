@@ -100,19 +100,19 @@ function Challenge({ onFlag, onFail, onExtra }: ChallengeProps) {
   const [done, setDone] = useState(false);
   const mail = MAILS.find((m) => m.id === open)!;
 
+  // Botón con aspecto de enlace, sin href: el destino solo se muestra, nunca se puede abrir
+  // (ni con clic central, "abrir en pestaña nueva" o la vista previa del móvil).
+  // Varios de estos dominios existen o se pueden registrar: no deben llevar a Internet de verdad.
   const L = (text: string, href: string) => (
-    <a
-      href={href}
+    <button
+      type="button"
       className="link"
-      onClick={(e) => {
-        e.preventDefault();
-        setHover(href);
-      }}
+      onClick={() => setHover(href)}
       onMouseEnter={() => setHover(href)}
       onFocus={() => setHover(href)}
     >
       {text}
-    </a>
+    </button>
   );
 
   function mark(v: boolean) {

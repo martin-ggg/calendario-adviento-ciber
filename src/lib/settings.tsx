@@ -19,7 +19,9 @@ function load(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
     const saved = raw ? (JSON.parse(raw) as Partial<Settings>) : {};
-    return { theme: saved.theme ?? DEFAULTS.theme, unlockAll: saved.unlockAll ?? DEFAULTS.unlockAll };
+    // En producción se ignora lo guardado: el interruptor solo existe en desarrollo.
+    const unlockAll = import.meta.env.DEV ? (saved.unlockAll ?? DEFAULTS.unlockAll) : false;
+    return { theme: saved.theme ?? DEFAULTS.theme, unlockAll };
   } catch {
     return DEFAULTS;
   }
